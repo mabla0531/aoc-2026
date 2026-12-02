@@ -2,13 +2,13 @@
 #include <stdio.h>
 
 int main(void) {
-  FILE *inputFile = fopen("input.txt", "r");
+  FILE *inputFile = fopen("../input.txt", "r");
   // file is 2018 lines long and each number is 3 chars
 
   // BUT... since numbers can only be 3-digit, we can use the array index
   // as the "Hashmap" "Key"
-  // who cares about 2*999 bytes right?
-  uint16_t counts[999] = {0};
+  // who cares about 2000 bytes right?
+  uint16_t counts[1000] = {0};
 
   char numChars[3];
   uint16_t currentNum = 0;
@@ -25,7 +25,7 @@ int main(void) {
   size_t largest_counts[3] = {0};
   size_t smallest_counts[3] = {SIZE_MAX, SIZE_MAX, SIZE_MAX};
 
-  for (size_t i = 0; i < 999; i++) {
+  for (size_t i = 0; i < 1000; i++) {
     // skip entries that aren't populated
     if (counts[i] == 0)
       continue;
