@@ -1,8 +1,6 @@
-use std::array;
-
 fn main() {
     let input = std::fs::read("../input.txt").expect("Where input file go");
-    let mut counts = array::repeat::<u16, 1000>(0);
+    let mut counts: [u16; 1000] = [0; 1000];
     for i in 0..2018 {
         // 2018 being line count
         let n1 = (input[i * 4] - b'0') as u16;
