@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdlib.h>
 
 // can you tell I'm a Rust developer
@@ -52,27 +53,47 @@
         return &v->data[idx];                                                  \
     }
 
-typedef Vec(int) IntVec;
-typedef Vec(float) FloatVec;
-typedef Vec(char) CharVec;
-typedef Vec(char*) StringVec;
+#define impl_first(T, Name)                                                    \
+    static inline T* Name##_first(Name* v) {                                   \
+        if (v->len > 0)                                                        \
+            return &v->data[0];                                                \
+        return NULL;                                                           \
+    }
 
-impl_init(int, IntVec);
-impl_init(float, FloatVec);
-impl_init(char, CharVec);
-impl_init(char*, StringVec);
+#define impl_last(T, Name)                                                     \
+    static inline T* Name##_last(Name* v) {                                    \
+        if (v->len > 0)                                                        \
+            return &v->data[v->len - 1];                                       \
+        return NULL;                                                           \
+    }
 
-impl_push(int, IntVec);
-impl_push(float, FloatVec);
-impl_push(char, CharVec);
-impl_push(char*, StringVec);
+#define impl_empty(T, Name)                                                    \
+    static inline bool Name##_empty(Name* v) { return v->len > 0; }
 
-impl_pop(int, IntVec);
-impl_pop(float, FloatVec);
-impl_pop(char, CharVec);
-impl_pop(char*, StringVec);
+#define impl_contains(T, Name)                                                 \
+    static inline bool Name##_contains(Name* v, T target) {                    \
+        for (int i = 0; i < v->len; i++) {                                     \
+            if (v->data[i] == target)                                          \
+                return true;                                                   \
+        }                                                                      \
+        return false;                                                          \
+    }
 
-impl_get(int, IntVec);
-impl_get(float, FloatVec);
-impl_get(char, CharVec);
-impl_get(char*, StringVec);
+#define impl_vec(T, Name)                                                      \
+    typedef Vec(T) Name;                                                       \
+    impl_init(T, Name);                                                        \
+    impl_push(T, Name);                                                        \
+    impl_pop(T, Name);                                                         \
+    impl_get(T, Name);                                                         \
+    impl_first(T, Name);                                                       \
+    impl_last(T, Name);                                                        \
+    impl_empty(T, Name);
+
+impl_vec(int, IntVec);
+impl_vec(float, FloatVec);
+impl_vec(char, CharVec);
+impl_vec(char*, StringVec);
+
+impl_contains(int, IntVec);
+impl_contains(float, FloatVec);
+impl_contains(char, CharVec);
