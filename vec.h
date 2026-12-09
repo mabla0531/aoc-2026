@@ -23,7 +23,7 @@
   }                                                                            \
   static inline Name *Name##_init_cap(size_t cap) {                            \
     Name *res = malloc(sizeof(Name));                                          \
-    res->data = malloc(sizeof(T) * DEFAULT_CAPACITY);                          \
+    res->data = malloc(sizeof(T) * cap);                                       \
     res->len = 0;                                                              \
     res->cap = cap;                                                            \
     return res;                                                                \
